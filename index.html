@@ -514,6 +514,8 @@
     .pager { gap: 5px; } .pager .pg { width: 36px; height: 36px; font-size: 16px; } .pager .pn { height: 36px; padding: 0 9px; font-size: 12px; }
   }
   .field-note { display: none; }
+  /* 「（任意）」は、スマホ（幅640px以下）でだけ改行して下に出す。PCやタブレットでは横に並べる */
+  @media (max-width: 640px) { .opt-br { display: block; } }
   /* ── スマホだけの調整（PCはそのまま） ── */
   @media (max-width: 760px) {
     /* アンケートの設問は「、」のあとで改行する */
@@ -521,8 +523,6 @@
     /* ペンネームの注意書きは、入力欄の中ではなく下に小さく出す */
     #name::placeholder { color: transparent; }
     .field-note { display: block; font-size: 11px; color: var(--sub); margin-top: 4px; }
-    /* 「（任意）」は改行して下に出す */
-    .opt-br { display: block; }
     /* 逆引きの検索欄の例を、枠に収まる大きさにする */
     .search-box input::placeholder { font-size: 14px; }
     /* 長い文章は左右をそろえる */
@@ -593,6 +593,8 @@
   :root { --title: "tot-shizukasmudgemin-stdn", var(--serif); }
   header.site .logo, .titlebox h1 { font-family: var(--title); font-weight: 600; }
   header.site .logo small { font-family: var(--sans); font-weight: 400; }
+  /* 英字の両端を、上の日本語の文字の両端にそろえる（日本語は文字の左に少し余白があるので、英字を少し右へ） */
+  header.site .logo small { letter-spacing: .352em; padding-left: .4em; }
 
   /* ===== メニュー案A：主要4つ＋目次 ===== */
   header.site nav { align-items: center; gap: 2px 22px; }
@@ -1085,7 +1087,7 @@ function rowsToEntries(rows) {
       let color = g(c.color); if (color && !color.startsWith('#')) color = '#' + color;
       if (!/^#[0-9a-f]{6}$/i.test(color)) color = undefined;
       entries.push({ word: w.id, text, reason: g(c.reason), image: g(c.image), color,
-        tags: g(c.tags).split(/[、,，・\s]+/).filter(Boolean), profile });
+        tags: [], profile });   // 投稿者が書いたキーワードは使わず、文章から自動で付ける（アンケートと同じ扱い）
     };
     if (m.wordCol >= 0) { // 投稿フォーム形式：1行＝1枚
       const v = g(m.wordCol);
@@ -1375,7 +1377,7 @@ function viewCover() {
       <div class="shelf-board"></div>
     </div>
     <div class="links">
-      <a class="btn fill" href="#/intro">はじめに を読む</a>
+      <a class="btn fill" href="#/intro">「はじめに」を読む</a>
       <a class="btn" href="#/search">解釈から言葉をひく</a>
       <a class="btn" href="#/add">あなたの解釈をくわえる</a>
     </div>
@@ -1549,7 +1551,6 @@ function viewAdd(preWord) {
         <div class="row"><label for="image-${w.id}">色・形・風景・音・手触りを思い浮かべるとしたら <small>（任意）</small></label>
           <div class="color-row"><input type="color" id="color-${w.id}" value="${DEFAULT_IMAGE_COLOR}" aria-label="「${w.label}」のイメージの色"><input type="text" id="image-${w.id}" ${i === 0 ? 'placeholder="例：夕方の橙色、湯のみの温度"' : ''}></div>
           ${i === 0 ? `<p class="sample-note" style="margin:6px 0 0">左の四角で色を選ぶと、辞書のイメージの横に小さな丸で表示されます。選ばなければ表示しません。</p>` : ''}</div>
-        <div class="row"><label for="tags-${w.id}">キーワード <small>（任意・読点やスペースで区切る）</small></label><input type="text" id="tags-${w.id}" ${i === 0 ? 'placeholder="例：安心、ひとり"' : ''}></div>
         <div class="ans-step-btns">${i ? '<button type="button" class="btn" data-prev>もどる</button>' : ''}<button type="button" class="btn fill" data-next></button></div>
       </fieldset>`).join('')}
       <div class="ans-step" id="aw-me" data-step="me">
@@ -1628,7 +1629,7 @@ function viewAdd(preWord) {
     const now = Date.now();
     const entries = done.map((w, i) => ({
       word: w.id, text: v('text-' + w.id), reason: v('reason-' + w.id), image: v('image-' + w.id), color: document.getElementById('color-' + w.id).value,
-      tags: v('tags-' + w.id).split(/[、,，\s]+/).filter(Boolean),
+      tags: [],   // キーワードはたずねない（逆引きのキーワードは文章から自動で付ける）
       profile, id: 'u' + now + '-' + i, createdAt: new Date(now).toISOString(),
     }));
     if (canPost()) {
