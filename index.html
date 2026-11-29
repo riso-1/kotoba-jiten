@@ -338,6 +338,15 @@
 
   /* ---- voices ---- */
   .voice q { white-space: pre-line; }
+  /* 「言葉」についてのアンケート：2つの質問をタブで切り替え、選んだ質問の回答だけを表示する（スクロールしてもタブは上に残る） */
+  .vtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: sticky; top: var(--hdr-h, 70px); z-index: 4; background: var(--bg); padding: 8px 0; margin: 0 0 16px; }
+  .vtab { font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .06em; padding: 12px 8px 10px; background: var(--paper); color: var(--sub); border: 1px solid var(--line); cursor: pointer; line-height: 1.35; }
+  .vtab + .vtab { border-left: none; }
+  .vtab:hover:not(.on) { color: var(--ink); }
+  .vtab small { display: block; font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .vtab.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .vblock:not(.on) { display: none; }
+  @media (max-width: 760px) { .vtab { font-size: 13px; letter-spacing: .04em; padding: 10px 6px 8px; } .vtab small { font-size: 10px; } }
 
   footer { text-align: center; font-size: 11px; color: #9aa7ab; padding: 0 0 30px; }
 
@@ -2019,6 +2028,8 @@ function viewEnd() {
   </article>`;
 }
 
+// 「言葉」についてのアンケート：スマホのタブに出す、質問の短い名前
+const VOICE_TAB = { change: '考えが変わった経験', more: 'ほかに伝えたいこと' };
 function viewVoices() {
   const groups = Array.isArray(window.KOTOBA_VOICES) ? window.KOTOBA_VOICES : [];
   const who = p => [p.name, p.age, p.role].filter(v => v && v !== '回答しない').join('・');
@@ -2028,11 +2039,25 @@ function viewVoices() {
       <h2>「言葉」についてのアンケート</h2>
       <p class="sample-note">5つの言葉の解釈のほかに、言葉そのものについてもアンケートでたずねました。回答は原文のまま掲載しています。「ある」「なし」などの短い回答と、制作者個人へのメッセージは省略しました。</p>
     </div>
-    ${groups.map(g => `<div class="an-block">
+    ${groups.length > 1 ? `<div class="vtabs" role="tablist" aria-label="質問をえらぶ">${groups.map((g, i) => `<button type="button" class="vtab${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(VOICE_TAB[g.id] || g.question)}<small>${g.answers.length}件</small></button>`).join('')}</div>` : ''}
+    ${groups.map((g, i) => `<div class="an-block vblock${i === 0 ? ' on' : ''}" data-i="${i}">
       <h3 class="vq">${String(g.question).replace(/、/g, '、\n').split('\n').map(c => `<span class="cl">${esc(c)}</span>`).join('')}</h3>
       ${g.answers.map(a => `<div class="mini voice" style="--c:var(--accent)"><q>${esc(a.text)}</q><small>${esc(who(a.profile || {}))}</small></div>`).join('')}
     </div>`).join('') || '<p class="empty">まだ掲載している回答はありません。</p>'}
   </section>`;
+  // タブで選んだ質問の回答だけを表示する。タブは、上のメニューのすぐ下に止まる
+  // （スマホでは上のメニューが一緒に流れるので、タブは画面のいちばん上に止まる）
+  const tabs = app.querySelector('.vtabs'), hdr = document.querySelector('header.site');
+  const topGap = () => hdr && getComputedStyle(hdr).position === 'sticky' ? hdr.offsetHeight : 0;
+  if (tabs) tabs.style.setProperty('--hdr-h', topGap() + 'px');
+  const tabsHome = tabs ? tabs.getBoundingClientRect().top + scrollY : 0;   // タブのもとの位置
+  app.querySelectorAll('.vtab').forEach(b => b.addEventListener('click', () => {
+    const i = b.dataset.i;
+    app.querySelectorAll('.vtab').forEach(x => { const on = x.dataset.i === i; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+    app.querySelectorAll('.vblock').forEach(x => x.classList.toggle('on', x.dataset.i === i));
+    // 切り替えたら、選んだ質問の最初の回答から読めるように戻す（下まで読み進めていたときだけ）
+    if (scrollY > tabsHome - topGap()) window.scrollTo({ top: tabsHome - topGap(), behavior: 'smooth' });
+  }));
 }
 
 function viewImport() {
