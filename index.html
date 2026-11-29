@@ -231,6 +231,7 @@
   .mini q { font-family: var(--serif); font-size: 15px; quotes: none; display: block; line-height: 1.7; }
   .mini small { display: block; color: var(--sub); font-size: 11px; margin-top: 4px; }
   .notes { white-space: pre-line; font-size: 15px; line-height: 1.9; }
+  .note-asof { margin: 10px 0 0; font-size: 11px; color: var(--sub); line-height: 1.7; }
   /* classify (制作者用) */
   .cl-row { display: grid; grid-template-columns: 1fr 280px; gap: 18px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
   .cl-row q { font-family: var(--serif); font-size: 16px; quotes: none; display: block; }
@@ -2138,7 +2139,7 @@ function viewImport() {
 // 調査の概要（分析ページの最初に表示）。回答者数・内訳はデータから自動で数える
 const SURVEY = {
   method: 'Google フォームによるオンラインアンケート',
-  period: '2026年10月23日〜11月27日',
+  period: '2026年10月23日〜',
   classify: '分類は制作者が、観点ごとの基準に沿って行い、ひとつの解釈を観点ごとにひとつの項目に分けました。「具体と抽象」「肯定と否定」は、解釈の本文（理由やイメージの欄を除く）をもとに判断しています。',
   caution: '回答者の多くは20代の女性・大学生です。この結果は、ここに集まった回答の傾向であり、世の中一般の傾向を示すものではありません。',
 };
@@ -2176,6 +2177,8 @@ const DIMS = [
 ];
 const dimById = id => DIMS.find(d => d.id === id);
 const ANALYSIS_KEY = 'kotoba-jiten-analysis-v1';
+// 考察（言葉ごとの考察・全体のまとめ）は、この時点の回答で締め切った。分類はその後の回答も続けて行い、グラフに反映する
+const NOTE_ASOF = '<p class="note-asof">※ 考察は、2026年11月29日時点の回答（41人）をもとに書いています。グラフと分類には、その後の回答も含まれます。</p>';
 const emptyAnalysis = () => ({ axis: {}, dims: {}, memo: {}, notes: {}, summary: '' });
 const normAnalysis = o => { const a = { ...emptyAnalysis(), ...o };
   ['axis', 'dims', 'memo', 'notes'].forEach(k => { if (!a[k] || typeof a[k] !== 'object') a[k] = {}; });
@@ -2274,7 +2277,7 @@ function viewAnalysis(params) {
     <div class="word-tabs">${tabs}</div>
     <div class="an-block">
       <h3 style="color:${w.color}">「${w.label}」の解釈の分布</h3>
-      ${note ? `<div class="notes" style="margin-bottom:22px">${esc(note)}</div>` : ''}
+      ${note ? `<div class="notes" style="margin-bottom:6px">${esc(note)}</div>${NOTE_ASOF}<div style="height:16px"></div>` : ''}
       <div class="cols3">${d.cats.map(c => { const l = list.filter(e => catOf(e, a, d) === c.id);
         return `<div style="${segStyle(c)}"><h4 class="${c.mid ? 'mid' : ''}"><span>${esc(c.label)}</span><span>${l.length}</span></h4>${l.map(miniCard).join('') || '<p class="sample-note">該当なし</p>'}</div>`; }).join('')}</div>
       ${unclassified ? `<p class="sample-note" style="margin:8px 0 0">未分類 ${unclassified}件</p>` : ''}
@@ -2304,7 +2307,7 @@ function viewAnalysis(params) {
       <p class="sample-note" style="margin:12px 0 0">※ ${esc(SURVEY.caution)}</p>
     </details>`;
   const summary = a.summary && a.summary.trim() ? `
-    <div class="an-block summary"><h3>まとめ</h3><div class="notes">${esc(a.summary)}</div></div>` : '';
+    <div class="an-block summary"><h3>まとめ</h3><div class="notes">${esc(a.summary)}</div>${NOTE_ASOF}</div>` : '';
 
   app.innerHTML = `
   <section class="fade">
@@ -2350,7 +2353,7 @@ function crossView(all, a, params) {
         <label>横 <select id="xc">${opt('c', cd)}</select></label>
         <label>言葉 <select id="xw"><option value="all">5つの言葉すべて</option>${WORDS.map(x => `<option value="${x.id}" ${x.id === ws ? 'selected' : ''}>${x.label}</option>`).join('')}</select></label>
       </div>
-      ${note ? `<div class="notes" style="margin:0 0 18px">${esc(note)}</div>` : ''}
+      ${note ? `<div class="notes" style="margin:0 0 6px">${esc(note)}</div>${NOTE_ASOF}<div style="height:12px"></div>` : ''}
       <div class="cross-wrap"><table class="an-table cross">
         <thead><tr><th><small>${esc(rd.label)} ＼ ${esc(cd.label)}</small></th>${cols.map(c => `<th style="${segStyle(c)}"><span class="sw"></span>${esc(c.short)}</th>`).join('')}<th>計</th></tr></thead>
         <tbody>${rows.map(r => { const n = cols.map(c => inCell(r, c).length);
