@@ -1,4 +1,4 @@
-// ことばの解釈辞典 データ（2026/11/16 14:17:04 書き出し、2026/11/23・11/24・11/27 追加／元: 卒研_アンケート（回答） - フォームの回答 1.csv）
+// ことばの解釈辞典 データ（2026/11/16 14:17:04 書き出し、2026/11/23・11/24・11/27・11/29 追加／元: 卒研_アンケート（回答） - フォームの回答 1.csv）
 // このファイルを index.html と同じフォルダに置くと、辞書に表示されます。
 window.KOTOBA_DATA = [
   {
@@ -2909,6 +2909,156 @@ window.KOTOBA_DATA = [
       "name": "作者",
       "interest": "眠ることについて",
       "self": "がんばれわたし"
+    }
+  },
+  {
+    "word": "futsu",
+    "text": "今を生きていること",
+    "reason": "",
+    "image": "普通は、虹色。",
+    "tags": [],
+    "profile": {
+      "age": "10代",
+      "gender": "女性",
+      "role": "中学生",
+      "name": "ねこまる",
+      "interest": "VTuber",
+      "self": "縁の下の力持ち"
+    }
+  },
+  {
+    "word": "jiyu",
+    "text": "なにも考えなくていいこと",
+    "reason": "自由がほしいから、",
+    "image": "無限に広がる明るい空",
+    "tags": [],
+    "profile": {
+      "age": "10代",
+      "gender": "女性",
+      "role": "中学生",
+      "name": "ねこまる",
+      "interest": "VTuber",
+      "self": "縁の下の力持ち"
+    }
+  },
+  {
+    "word": "yasashisa",
+    "text": "誰にも平等なこと",
+    "reason": "人で怒り方を変えるコーチがいたから。",
+    "image": "柔らかい薄いピンク色のもの。",
+    "tags": [],
+    "profile": {
+      "age": "10代",
+      "gender": "女性",
+      "role": "中学生",
+      "name": "ねこまる",
+      "interest": "VTuber",
+      "self": "縁の下の力持ち"
+    }
+  },
+  {
+    "word": "shiawase",
+    "text": "生きててよかったって思うとき",
+    "reason": "幸せを望めば望む分不幸が訪れる。自分を必要にしたければしたいほど、自分はいらないのではないか、と思ってしまうから",
+    "image": "笑顔、",
+    "tags": [],
+    "profile": {
+      "age": "10代",
+      "gender": "女性",
+      "role": "中学生",
+      "name": "ねこまる",
+      "interest": "VTuber",
+      "self": "縁の下の力持ち"
+    }
+  },
+  {
+    "word": "ibasho",
+    "text": "図書室",
+    "reason": "司書さんと話せて、静かで誰も来ないから",
+    "image": "静かな空間",
+    "tags": [],
+    "profile": {
+      "age": "10代",
+      "gender": "女性",
+      "role": "中学生",
+      "name": "ねこまる",
+      "interest": "VTuber",
+      "self": "縁の下の力持ち"
+    }
+  },
+  {
+    "word": "futsu",
+    "text": "何事もない日常生活",
+    "reason": "朝起きて食事して夜に寝る",
+    "image": "家からバス停までの景色",
+    "tags": [],
+    "profile": {
+      "age": "60代",
+      "gender": "女性",
+      "role": "アルバイト・パート",
+      "name": "shima",
+      "interest": "ネット小説",
+      "self": "無心"
+    }
+  },
+  {
+    "word": "jiyu",
+    "text": "やりたいことができること",
+    "reason": "戦争中は、強制的に行動を制限されていたから",
+    "image": "風をきって歩く自分",
+    "tags": [],
+    "profile": {
+      "age": "60代",
+      "gender": "女性",
+      "role": "アルバイト・パート",
+      "name": "shima",
+      "interest": "ネット小説",
+      "self": "無心"
+    }
+  },
+  {
+    "word": "yasashisa",
+    "text": "他者への思いやり",
+    "reason": "困った時に助けてもらったり、誰かの役にたてるときのことが思い浮かぶ",
+    "image": "暖かくて心地よい空気",
+    "tags": [],
+    "profile": {
+      "age": "60代",
+      "gender": "女性",
+      "role": "アルバイト・パート",
+      "name": "shima",
+      "interest": "ネット小説",
+      "self": "無心"
+    }
+  },
+  {
+    "word": "shiawase",
+    "text": "大切に思う人と楽しいことを共有できるとき、好きなことをしているとき",
+    "reason": "大切な人との何気ない日常の会話、推し活、趣味を楽しむことで幸福感を感じる",
+    "image": "キラキラした光のシャワー",
+    "tags": [],
+    "profile": {
+      "age": "60代",
+      "gender": "女性",
+      "role": "アルバイト・パート",
+      "name": "shima",
+      "interest": "ネット小説",
+      "self": "無心"
+    }
+  },
+  {
+    "word": "ibasho",
+    "text": "安心して過ごせる場",
+    "reason": "自室が落ち着く",
+    "image": "ベッドの心地よさ",
+    "tags": [],
+    "profile": {
+      "age": "60代",
+      "gender": "女性",
+      "role": "アルバイト・パート",
+      "name": "shima",
+      "interest": "ネット小説",
+      "self": "無心"
     }
   }
 ];
