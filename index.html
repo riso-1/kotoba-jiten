@@ -221,6 +221,11 @@
   .stack .seg.none { background: #e5ebed; color: #7d8a8e; }
   .stack .seg.mid { color: #2f3638; }
   .stack-row:hover .w { color: var(--accent); }
+  .stack-row.dim-row { grid-template-columns: 6.5em minmax(0, 1fr) 3.5em; row-gap: 4px; margin-bottom: 16px; color: var(--ink); }
+  .dim-row .w { font-size: 15px; white-space: nowrap; }
+  .dim-row.cur .w { font-weight: 700; }
+  .dim-row .legend { grid-column: 2; margin: 0; gap: 12px; font-size: 11px; }
+  @media (max-width: 640px) { .stack-row.dim-row { grid-template-columns: minmax(0, 1fr) 3em; } .dim-row .w { grid-column: 1 / -1; } .dim-row .legend { grid-column: 1 / -1; } }
   .an-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
   .an-table th, .an-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; }
   .an-table th:first-child, .an-table td:first-child { text-align: left; }
@@ -2260,22 +2265,22 @@ function viewAnalysis(params) {
       ${catDefs(d)}
     </div>
 
+    <div class="word-tabs">${tabs}</div>
     <div class="an-block">
-      <h3>5つの言葉の比較</h3>
-      <div class="legend">${d.cats.map(c => `<span style="${segStyle(c)}">${esc(c.label)}</span>`).join('')}<span style="--a:#e5ebed">未分類</span></div>
-      ${WORDS.map(x => { const l = all.filter(e => e.word === x.id);
-        return `<a class="stack-row" href="#/analysis?d=${d.id}&w=${x.id}"><span class="w" style="color:${x.color}">${x.label}</span>${stackBar(l, a, d)}<span class="n">${l.length}件</span></a>`; }).join('')}
+      <h3 style="color:${w.color}">「${w.label}」を${DIMS.length}つの観点で見る</h3>
+      <p class="sample-note" style="margin:0 0 16px">「${w.label}」の解釈${list.length}件を、${DIMS.length}つの観点でそれぞれ分類しました。同じ言葉でも、どこに軸を置いて語るかは人によって分かれます。</p>
+      ${DIMS.map(x => { const n = list.filter(e => catOf(e, a, x)).length;
+        return `<a class="stack-row dim-row ${x.id === d.id ? 'cur' : ''}" href="#/analysis?d=${x.id}&w=${w.id}"><span class="w">${esc(x.label)}</span>${stackBar(list, a, x)}<span class="n">${n}件</span>
+          <span class="legend">${x.cats.map(c => `<span style="${segStyle(c)}">${esc(c.short)} ${list.filter(e => catOf(e, a, x) === c.id).length}</span>`).join('')}</span></a>`; }).join('')}
       <details style="margin-top:14px;font-size:13px"><summary style="color:var(--sub)">表で見る</summary>
-        <table class="an-table"><thead><tr><th>言葉</th>${d.cats.map(c => `<th>${esc(c.short)}</th>`).join('')}<th>未分類</th><th>計</th></tr></thead><tbody>
-        ${WORDS.map(x => { const l = all.filter(e => e.word === x.id);
-          const c = d.cats.map(ct => l.filter(e => catOf(e, a, d) === ct.id).length);
-          return `<tr><td>${x.label}</td>${c.map(n => `<td>${n}</td>`).join('')}<td>${l.length - c.reduce((s, n) => s + n, 0)}</td><td>${l.length}</td></tr>`; }).join('')}
+        <table class="an-table"><thead><tr><th>観点</th><th colspan="3">分類（件数）</th><th>未分類</th><th>計</th></tr></thead><tbody>
+        ${DIMS.map(x => { const c = x.cats.map(ct => list.filter(e => catOf(e, a, x) === ct.id).length);
+          return `<tr><td>${esc(x.label)}</td>${x.cats.map((ct, i) => `<td>${esc(ct.short)} ${c[i]}</td>`).join('')}<td>${list.length - c.reduce((s, n) => s + n, 0)}</td><td>${list.length}</td></tr>`; }).join('')}
         </tbody></table>
       </details>
-      <p class="sample-note" style="margin:12px 0 0">※ 回答数が少ない言葉では、わずかな件数の差が大きな割合の差に見えます。件数もあわせてご覧ください。</p>
+      <p class="sample-note" style="margin:12px 0 0">※ 棒を押すと、その観点で分けた解釈が下に並びます。</p>
     </div>
 
-    <div class="word-tabs">${tabs}</div>
     <div class="an-block">
       <h3 style="color:${w.color}">「${w.label}」の解釈の分布</h3>
       ${note ? `<div class="notes" style="margin-bottom:6px">${esc(note)}</div>${NOTE_ASOF}<div style="height:16px"></div>` : ''}
