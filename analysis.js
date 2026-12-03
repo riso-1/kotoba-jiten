@@ -208,7 +208,17 @@ window.KOTOBA_ANALYSIS = {
     "yasashisa|他者への思いやり|60代|女性|アルバイト・パート": "other",
     "shiawase|大切に思う人と楽しいことを共有できるとき、好きなことをしているとき|60代|女性|アルバイト・パート": "both",
     "ibasho|安心して過ごせる場|60代|女性|アルバイト・パート": "self",
-    "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "self"
+    "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "self",
+    "futsu|平均的なこと|50代|女性|会社員": "other",
+    "jiyu|自分次第で得られるもの|50代|女性|会社員": "self",
+    "yasashisa|強さと共にあるもの|50代|女性|会社員": "self",
+    "shiawase|無事にすごす事|50代|女性|会社員": "self",
+    "ibasho|他人に認めてもらえる立場|50代|女性|会社員": "both",
+    "futsu|多数決の過半数|20代|女性|大学生": "other",
+    "jiyu|自分で選択できること|20代|女性|大学生": "self",
+    "yasashisa|相手のことを考える時間|20代|女性|大学生": "other",
+    "shiawase|日常にひそむもの|20代|女性|大学生": "self",
+    "ibasho|自分らしくいられる、安心できるところ|20代|女性|大学生": "self"
   },
   "dims": {
     "concrete": {
@@ -418,7 +428,17 @@ window.KOTOBA_ANALYSIS = {
       "yasashisa|他者への思いやり|60代|女性|アルバイト・パート": "abstract",
       "shiawase|大切に思う人と楽しいことを共有できるとき、好きなことをしているとき|60代|女性|アルバイト・パート": "abstract",
       "ibasho|安心して過ごせる場|60代|女性|アルバイト・パート": "abstract",
-      "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "abstract"
+      "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "abstract",
+      "futsu|平均的なこと|50代|女性|会社員": "abstract",
+      "jiyu|自分次第で得られるもの|50代|女性|会社員": "abstract",
+      "yasashisa|強さと共にあるもの|50代|女性|会社員": "abstract",
+      "shiawase|無事にすごす事|50代|女性|会社員": "abstract",
+      "ibasho|他人に認めてもらえる立場|50代|女性|会社員": "abstract",
+      "futsu|多数決の過半数|20代|女性|大学生": "abstract",
+      "jiyu|自分で選択できること|20代|女性|大学生": "abstract",
+      "yasashisa|相手のことを考える時間|20代|女性|大学生": "abstract",
+      "shiawase|日常にひそむもの|20代|女性|大学生": "abstract",
+      "ibasho|自分らしくいられる、安心できるところ|20代|女性|大学生": "abstract"
     },
     "tone": {
       "futsu|世の中において多数とされるもの|20代|女性|会社員": "neutral",
@@ -627,7 +647,17 @@ window.KOTOBA_ANALYSIS = {
       "yasashisa|他者への思いやり|60代|女性|アルバイト・パート": "neutral",
       "shiawase|大切に思う人と楽しいことを共有できるとき、好きなことをしているとき|60代|女性|アルバイト・パート": "positive",
       "ibasho|安心して過ごせる場|60代|女性|アルバイト・パート": "positive",
-      "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "neutral"
+      "futsu|それぞれの中で当たり前に譲れないもの|20代|女性|大学生": "neutral",
+      "futsu|平均的なこと|50代|女性|会社員": "neutral",
+      "jiyu|自分次第で得られるもの|50代|女性|会社員": "neutral",
+      "yasashisa|強さと共にあるもの|50代|女性|会社員": "neutral",
+      "shiawase|無事にすごす事|50代|女性|会社員": "neutral",
+      "ibasho|他人に認めてもらえる立場|50代|女性|会社員": "positive",
+      "futsu|多数決の過半数|20代|女性|大学生": "neutral",
+      "jiyu|自分で選択できること|20代|女性|大学生": "neutral",
+      "yasashisa|相手のことを考える時間|20代|女性|大学生": "neutral",
+      "shiawase|日常にひそむもの|20代|女性|大学生": "neutral",
+      "ibasho|自分らしくいられる、安心できるところ|20代|女性|大学生": "positive"
     }
   },
   "memo": {},
